@@ -1,0 +1,117 @@
+
+========================= Addressing user's queries =========================
+
+curl -X POST http://localhost:3978/api/messages \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id": "test-kale-003",
+    "type": "message",
+    "text": "Hi Mark, the backend must have triggered this process again, can you close this ticket?",
+    "timestamp": "2026-04-09T08:50:08.550Z",
+    "channelId": "msteams",
+    "serviceUrl": "http://localhost:3978",
+    "deliveryMode": "expectReplies",
+    "from": {
+      "id": "user-id-3",
+      "name": "Kale"
+    },
+    "conversation": {
+      "id": "098c8da0-553d-46fd-a0b3-3e63c9f06606",
+      "isGroup": true,
+      "conversationType": "groupChat"
+    },
+    "recipient": {
+      "id": "00000000-0000-0000-0000-00000000000011",
+      "name": "Test Bot"
+    }
+  }'
+
+========================= User queries =========================
+
+  curl -X POST http://localhost:3978/api/messages \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id": "test-alice-001",
+    "type": "message",
+    "text": "Hi all, self heal triggered 2 tickets for the same endpoint and tunnel",
+    "timestamp": "2026-04-09T08:50:08.550Z",
+    "channelId": "msteams",
+    "serviceUrl": "http://localhost:3978",
+    "deliveryMode": "expectReplies",
+    "from": {
+      "id": "user-id-1",
+      "name": "Alice"
+    },
+    "conversation": {
+      "id": "098c8da0-553d-46fd-a0b3-3e63c9f06606",
+      "isGroup": true,
+      "conversationType": "groupChat"
+    },
+    "recipient": {
+      "id": "00000000-0000-0000-0000-00000000000011",
+      "name": "Test Bot"
+    }
+  }'
+
+========================= REPLY TO THE MESSAGE =========================
+
+  curl -X POST http://localhost:3978/api/messages \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id": "kale-reply-001",
+    "type": "message",
+    "text": "Hi Mark, the backend must have triggered this process again, can you close this ticket?",
+    "channelId": "msteams",
+    "serviceUrl": "http://localhost:3978",
+    "deliveryMode": "expectReplies",
+    "replyToId": "test-mark-002",
+    "from": {
+      "id": "user-id-3",
+      "name": "Kale"
+    },
+    "conversation": {
+      "id": "conv-001",
+      "isGroup": true,
+      "conversationType": "groupChat"
+    },
+    "recipient": {
+      "id": "bot-id",
+      "name": "Test Bot"
+    }
+  }'
+
+======================== EXAMPLE ==============================
+
+Nawaz at 10:12 am: Hi team please check INC1234 cannot normalize this via SH but its showing pass
+Nawaz at 10:25 am: Same for INC4567 as well
+
+Paul at 10:26AM: Any error in specific?
+
+Nawaz at 10:26AM: just unable to pass precheck. Normalization is greyed out. Tried a few times and with different browser too
+
+Paul at 10:27AM: Woo, Kai Kein can you please check
+
+Woo, Kai Kein at 10:44AM: Hi Nawaz seems like normalization precheck failed for INC1234 and for INC4567 all looks good
+
+Nawaz at 10:46AM: So based off the message for INC1234, was traffic drained at all?
+
+Woo, Kai Kein at 10:48AM: [click reply to the message at 10:46AM] Hi Yong, Yansen, based on this, would the traffic have been drained?
+
+Yong, Yansen at 11:46am: [click reply to the message at 10:48AM] Based on the message and configuration, the tunnel not part of self heal, will check further with Rolan when he is back
+
+Nawaz at 12:02 AM: Will close this off manually then. Thanks everyone
+
+Rolan at 12:08 PM: Hi Kai, can provide the script output for the selfheal on this instance>
+
+Rolan at 12:20 PM: drain should have still went in..just need to check the script output to verify as the interface traffic postcheck inside the drain script was the one returning this message
+
+Rolan at 12:20 PM: After that INC1234 the succeeding ones are NA since ckt already drained from INC1234
+
+Rolan at 12:20 PM: Did someone normalize manual or thru CV
+
+Rolan at 12:20 PM: as not seeing success attempt thru osm for the normalization
+
+Rolan at 12:50 PM: just unable to check this CV rollback on the affected telstra as the date is quite odd and action details are not showing results. also audit logs dashboard on ClickHouse are not showing logs for networkutils
+
+====================================================
+

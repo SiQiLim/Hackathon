@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "description": "User cannot resolve ticket 1234 on OSM",
+    "raised_by": "Alex Wilber",
+    "timestamp": "2026-04-06T22:27:18.418037",
+    "status": "resolved",
+    "resolution": "Ticket 1234 on OSM has been resolved.",
+    "resolved_by": "Alex Wilber",
+    "resolved_at": "2026-04-06T22:28:05.522868"
+  },
+  {
+    "id": 2,
+    "description": "Cannot resolve ticket 4567 after multiple attempts on the OSM portal",
+    "raised_by": "Alex Wilber",
+    "timestamp": "2026-04-06T22:27:34.181219",
+    "status": "resolved",
+    "resolution": "Confirmed repeated resolution attempts addressed the inability to resolve ticket 4567 on the OSM portal",
+    "resolved_by": "Alex Wilber",
+    "resolved_at": "2026-04-08T20:46:45.695135"
+  },
+  {
+    "id": 3,
+    "description": "User reports they cannot resolve ticket1234",
+    "raised_by": "Alex Wilber",
+    "timestamp": "2026-04-08T20:44:44.151667",
+    "status": "open",
+    "resolution": null,
+    "resolved_by": null,
+    "resolved_at": null
+  },
+  {
+    "id": 4,
+    "description": "User cannot close ticket INC2345",
+    "raised_by": "Alex Wilber",
+    "timestamp": "2026-04-08T21:30:54.704429",
+    "status": "open",
+    "resolution": null,
+    "resolved_by": null,
+    "resolved_at": null
+  },
+  {
+    "id": 5,
+    "description": "User cannot progress to the next step on the OSM portal after multiple attempts",
+    "raised_by": "Alex Wilber",
+    "timestamp": "2026-04-08T21:31:39.374654",
+    "status": "open",
+    "resolution": null,
+    "resolved_by": null,
+    "resolved_at": null
+  },
+  {
+    "id": 6,
+    "description": "Following up on issue #5; user has been trying for 20 minutes and is asking for updates",
+    "raised_by": "Alex Wilber",
+    "timestamp": "2026-04-08T21:53:09.861735",
+    "status": "open",
+    "resolution": null,
+    "resolved_by": null,
+    "resolved_at": null
+  }
+]
